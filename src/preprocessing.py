@@ -1,6 +1,7 @@
 import re
 from sklearn.datasets import fetch_20newsgroups
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer, ENGLISH_STOP_WORDS
+from pypdf import PdfReader
 
 def load_data():
     data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
@@ -25,3 +26,9 @@ def vectorize_text(texts):
 
     return X_bow, bow_vectorizer, X_tfidf, tfidf_vectorizer
 
+def process_pdf(file):
+    reader = PdfReader(file)
+    text = ""
+    for page in reader.pages:
+        text += (page.extract_text() + " ")
+    return text
