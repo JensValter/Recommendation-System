@@ -1,0 +1,24 @@
+import re
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+
+def load_data():
+    data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
+    return data.data, data.target, data.target_names
+
+def preprocess_for_gensim(texts):
+    processed_docs = []
+    for doc in texts:
+        words = re.findall(r'\b[a-z]{3,}\b', doc.lower())
+        processed_docs.append(words)
+    return processed_docs
+
+def vectorize_text(texts):
+    bow_vectorizer = CountVectorizer(max_df=0.95, min_df=5, stop_words='english')
+    X_bow = bow_vectorizer.fit_transform(texts)
+
+    tfidf_vectorizer = TfidfVectorizer(max_df=0.95, min_df=5, stop_words='english')
+    X_tfidf = tfidf_vectorizer.fit_transform(texts)
+
+    return X_bow, bow_vectorizer, X_tfidf, tfidf_vectorizer
+
