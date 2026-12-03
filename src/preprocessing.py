@@ -1,4 +1,7 @@
+import csv
 import re
+
+import pandas as pd
 from sklearn.datasets import fetch_20newsgroups
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer, ENGLISH_STOP_WORDS
 from pypdf import PdfReader
@@ -32,3 +35,10 @@ def process_pdf(file):
     for page in reader.pages:
         text += (page.extract_text() + " ")
     return text
+
+def process_csv(file):
+    data = pd.read_csv(file).fillna("")
+    return data.to_string(index=False, header=False)
+
+def process_txt(file):
+    return file.read().decode("utf-8")
