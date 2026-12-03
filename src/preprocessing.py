@@ -1,7 +1,11 @@
+import csv
 import re
+
+import pandas as pd
 from sklearn.datasets import fetch_20newsgroups
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from src.stopwords import ALL_STOP_WORDS
+from pypdf import PdfReader
 
 def load_data():
     data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
@@ -28,3 +32,16 @@ def preprocess_for_sklearn(texts):
 
     return X_bow, bow_vectorizer, X_tfidf, tfidf_vectorizer
 
+def process_pdf(file):
+    reader = PdfReader(file)
+    text = ""
+    for page in reader.pages:
+        text += (page.extract_text() + " ")
+    return text
+
+def process_csv(file):
+    data = pd.read_csv(file).fillna("")
+    return data.to_string(index=False, header=False)
+
+def process_txt(file):
+    return file.read().decode("utf-8")
