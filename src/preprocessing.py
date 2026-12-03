@@ -1,6 +1,7 @@
 import re
 from sklearn.datasets import fetch_20newsgroups
-from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer, ENGLISH_STOP_WORDS
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from src.stopwords import ALL_STOP_WORDS
 
 def load_data():
     data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
@@ -11,16 +12,18 @@ def preprocess_for_gensim(texts):
     for doc in texts:
         words = [
             w for w in re.findall(r'\b[a-z]{3,}\b', doc.lower())
-            if w not in ENGLISH_STOP_WORDS
+            if w not in ALL_STOP_WORDS
         ]
         processed_docs.append(words)
     return processed_docs
 
-def vectorize_text(texts):
-    bow_vectorizer = CountVectorizer(max_df=0.95, min_df=5, stop_words='english')
+def preprocess_for_sklearn(texts):
+    stop_words = list(ALL_STOP_WORDS)
+
+    bow_vectorizer = CountVectorizer(max_df=0.95, min_df=5, stop_words=stop_words)
     X_bow = bow_vectorizer.fit_transform(texts)
 
-    tfidf_vectorizer = TfidfVectorizer(max_df=0.95, min_df=5, stop_words='english')
+    tfidf_vectorizer = TfidfVectorizer(max_df=0.95, min_df=5, stop_words=stop_words)
     X_tfidf = tfidf_vectorizer.fit_transform(texts)
 
     return X_bow, bow_vectorizer, X_tfidf, tfidf_vectorizer
