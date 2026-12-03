@@ -1,6 +1,6 @@
 import re
 from sklearn.datasets import fetch_20newsgroups
-from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer, ENGLISH_STOP_WORDS
 
 def load_data():
     data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
@@ -9,7 +9,10 @@ def load_data():
 def preprocess_for_gensim(texts):
     processed_docs = []
     for doc in texts:
-        words = re.findall(r'\b[a-z]{3,}\b', doc.lower())
+        words = [
+            w for w in re.findall(r'\b[a-z]{3,}\b', doc.lower())
+            if w not in ENGLISH_STOP_WORDS
+        ]
         processed_docs.append(words)
     return processed_docs
 
