@@ -26,15 +26,15 @@ if uploaded_file is not None:
             processedText = process_txt(uploaded_file)
 
         if(processedText != ""):
-            vectorizer, kmeans, X_tfidf, dataset = get_models("models")
+            vectorizer, kmeans, X_tfidf, lda, dictionary, dataset = get_models("models")
 
-        vec = vectorizer.transform([processedText])
-        cluster = kmeans.predict(vec)[0]
+            vec = vectorizer.transform([processedText])
+            cluster = kmeans.predict(vec)[0]
 
-        indices = getClusterIndices(kmeans, cluster)
-        best = get_best_candidates(vec, X_tfidf, indices)
+            indices = getClusterIndices(kmeans, cluster)
+            best = get_best_candidates(vec, X_tfidf, indices)
 
-        for score, index in best:
-            print(index, score)
+            for score, index in best:
+                print(index, score)
 
     uploadConfirmation.empty()
