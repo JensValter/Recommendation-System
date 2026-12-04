@@ -25,7 +25,7 @@ if uploaded_file is not None:
             processedText = process_txt(uploaded_file)
 
         if(processedText != ""):
-            vectorizer, kmeans, X_tfidf = get_models("models")
+            vectorizer, kmeans, X_tfidf, dataset = get_models("models")
 
             vec = vectorizer.transform([processedText])
             cluster = kmeans.predict(vec)[0]
