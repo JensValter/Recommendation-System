@@ -1,18 +1,36 @@
+from pathlib import Path
+import joblib
 import streamlit as st
-
 from src.preprocessing import process_pdf, process_csv, process_txt
+from src.util import get_models
+
 st.title("Recommendation System")
 uploaded_file = st.file_uploader("Choose a file", type=["csv", "txt", "pdf"])
 
 if uploaded_file is not None:
-    st.success("File Uploaded")
+    uploadConfirmation = st.empty()
+    uploadConfirmation.success("File Uploaded")
 
-    if uploaded_file.name.endswith("pdf"):
-        process_pdf(uploaded_file)
+    with st.spinner("Generating Recommendations"):
 
-    elif uploaded_file.name.endswith("csv"):
-        process_csv(uploaded_file)
+        processedText = ""
 
-    elif uploaded_file.name.endswith("txt"):
-        process_txt(uploaded_file)
+        if uploaded_file.name.endswith("pdf"):
+            processedText = process_pdf(uploaded_file)
 
+        elif uploaded_file.name.endswith("csv"):
+            processedText = process_csv(uploaded_file)
+
+        elif uploaded_file.name.endswith("txt"):
+            processedText = process_txt(uploaded_file)
+
+        if(processedText != ""):
+            vectorizer, kmeans, X_tfidf = get_models("models")
+
+            vec = vectorizer.transform([processedText])
+            cluster = kmeans.predict(vec)[0]
+
+            print("Cluster:", cluster)
+            print("shape:", vec.shape)
+
+    uploadConfirmation.empty()

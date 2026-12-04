@@ -13,7 +13,7 @@ def main():
     gensim_docs = preprocess_for_gensim(texts)
 
     print("2. Training the K-Means model...")
-    kmeans_model, cluster_labels, eval_score = train_kmeans_model(X_tfidf, n_clusters=20)
+    kmeans_model, eval_score = train_kmeans_model(X_tfidf, n_clusters=20)
     print(f"   Silhouette score: {eval_score:.4f}")
 
     print("3. Training the LDA model...")
@@ -22,7 +22,6 @@ def main():
 
     print("4. Saving models and data to models/...")
     joblib.dump(kmeans_model, models_dir / "kmeans_model.joblib")
-    joblib.dump(cluster_labels, models_dir / "cluster_labels.joblib")
     joblib.dump(tfidf_vectorizer, models_dir / "tfidf_vectorizer.joblib")
     joblib.dump(X_tfidf, models_dir / "X_tfidf.joblib")
     joblib.dump(lda_model, models_dir / "lda_model.joblib")

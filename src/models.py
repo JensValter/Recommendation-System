@@ -18,7 +18,7 @@ def train_kmeans_model(X_tfidf, n_clusters=20, random_state=42):
         random_state=random_state
     )
 
-    return kmeans_model, cluster_labels, eval_score
+    return kmeans_model, eval_score
 
 def train_lda_model(gensim_docs, num_topics=20, passes=5, random_state=42):
     dictionary = Dictionary(gensim_docs)
