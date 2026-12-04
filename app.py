@@ -3,6 +3,7 @@ import joblib
 import streamlit as st
 from src.preprocessing import process_pdf, process_csv, process_txt
 from src.util import get_models
+from src.recommender import getClusterIndices, get_best_candidates
 
 st.title("Recommendation System")
 uploaded_file = st.file_uploader("Choose a file", type=["csv", "txt", "pdf"])
@@ -27,10 +28,13 @@ if uploaded_file is not None:
         if(processedText != ""):
             vectorizer, kmeans, X_tfidf, dataset = get_models("models")
 
-            vec = vectorizer.transform([processedText])
-            cluster = kmeans.predict(vec)[0]
+        vec = vectorizer.transform([processedText])
+        cluster = kmeans.predict(vec)[0]
 
-            print("Cluster:", cluster)
-            print("shape:", vec.shape)
+        indices = getClusterIndices(kmeans, cluster)
+        best = get_best_candidates(vec, X_tfidf, indices)
+
+        for score, index in best:
+            print(index, score)
 
     uploadConfirmation.empty()
