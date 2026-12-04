@@ -42,25 +42,4 @@ def train_lda_model(gensim_docs, num_topics=20, passes=5, random_state=42):
     )
     eval_score = coherence_model.get_coherence()
 
-    return lda_model, dictionary, corpus, eval_score
-
-
-if __name__ == "__main__":
-    from src.preprocessing import load_data, preprocess_for_gensim, preprocess_for_sklearn
-
-    print("1. Loading and preprocessing data...")
-    texts, _, _ = load_data()
-    _, _, X_tfidf, _ = preprocess_for_sklearn(texts)
-    gensim_docs = preprocess_for_gensim(texts)
-
-    print("2. Training K-Means...")
-    kmeans, labels, eval_score = train_kmeans_model(X_tfidf, n_clusters=20)
-    print(f"K-Means done! Silhouette Score: {eval_score:.4f}\n")
-
-    print("3. Training LDA...")
-    lda, dictionary, corpus, eval_score = train_lda_model(gensim_docs, num_topics=20, passes=5)
-    print(f"LDA done! Coherence Score (c_v): {eval_score:.4f}\n")
-
-    print("Example on the first 5 topics from LDA:")
-    for topic_id, topic_words in lda.print_topics(num_topics=5, num_words=6):
-        print(f"Topic {topic_id}: {topic_words}")
+    return lda_model, dictionary, eval_score

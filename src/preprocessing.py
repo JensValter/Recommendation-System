@@ -3,7 +3,7 @@ import re
 
 import pandas as pd
 from sklearn.datasets import fetch_20newsgroups
-from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer
 from src.stopwords import ALL_STOP_WORDS
 from pypdf import PdfReader
 
@@ -24,13 +24,10 @@ def preprocess_for_gensim(texts):
 def preprocess_for_sklearn(texts):
     stop_words = list(ALL_STOP_WORDS)
 
-    bow_vectorizer = CountVectorizer(max_df=0.95, min_df=5, stop_words=stop_words)
-    X_bow = bow_vectorizer.fit_transform(texts)
-
     tfidf_vectorizer = TfidfVectorizer(max_df=0.95, min_df=5, stop_words=stop_words)
     X_tfidf = tfidf_vectorizer.fit_transform(texts)
 
-    return X_bow, bow_vectorizer, X_tfidf, tfidf_vectorizer
+    return X_tfidf, tfidf_vectorizer
 
 def process_pdf(file):
     reader = PdfReader(file)
