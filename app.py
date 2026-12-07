@@ -1,7 +1,7 @@
 from pathlib import Path
 import joblib
 import streamlit as st
-from src.preprocessing import process_pdf, process_csv, process_txt
+from src.preprocessing import process_pdf, process_csv, process_txt, preprocess_for_gensim, extract_topics
 from src.util import get_models
 from src.recommender import getClusterIndices, get_best_candidates
 
@@ -34,7 +34,16 @@ if uploaded_file is not None:
             indices = getClusterIndices(kmeans, cluster)
             best = get_best_candidates(vec, X_tfidf, indices)
 
+
+            texts = []
             for score, index in best:
-                print(index, score)
+                texts.append(dataset["texts"][index])
+
+            word_list = preprocess_for_gensim(texts)
+            topics = extract_topics(word_list, dictionary, lda)
+
+            print(topics)
+
+
 
     uploadConfirmation.empty()

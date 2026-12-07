@@ -4,6 +4,7 @@ import re
 import pandas as pd
 from sklearn.datasets import fetch_20newsgroups
 from sklearn.feature_extraction.text import TfidfVectorizer
+
 from src.stopwords import ALL_STOP_WORDS
 from pypdf import PdfReader
 
@@ -28,6 +29,14 @@ def preprocess_for_sklearn(texts):
     X_tfidf = tfidf_vectorizer.fit_transform(texts)
 
     return X_tfidf, tfidf_vectorizer
+
+
+def extract_topics(word_lists, dictionary, lda):
+    topics = []
+    for words in word_lists:
+        topics.append(lda.get_document_topics(dictionary.doc2bow(words)))
+    return topics
+
 
 def process_pdf(file):
     reader = PdfReader(file)
