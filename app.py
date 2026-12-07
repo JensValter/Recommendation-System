@@ -3,7 +3,7 @@ import joblib
 import streamlit as st
 from src.preprocessing import process_pdf, process_csv, process_txt, preprocess_for_gensim, extract_topics
 from src.util import get_models
-from src.recommender import getClusterIndices, get_best_candidates
+from src.recommender import getClusterIndices, get_best_candidates, get_topic_words
 
 st.title("Recommendation System")
 uploaded_file = st.file_uploader("Choose a file", type=["csv", "txt", "pdf"])
@@ -42,8 +42,11 @@ if uploaded_file is not None:
             word_list = preprocess_for_gensim(texts)
             topics = extract_topics(word_list, dictionary, lda)
 
-            print(topics)
-
+            i = 1
+            for doc_topics in topics:
+                words, prob = get_topic_words(doc_topics, lda)
+                print("Document", i, words)
+                i += 1
 
 
     uploadConfirmation.empty()
