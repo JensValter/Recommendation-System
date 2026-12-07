@@ -18,14 +18,14 @@ def get_best_candidates(vec, X_tfidf, indices, n=5):
 
     return pairs[:n]
 
-def get_topic_words(topicGroups, lda, n=5):
-    bestGroup = topicGroups[0]
-    for group in topicGroups:
-        if group[1] > bestGroup[1]:
-            bestGroup = group
+def get_topic_words(topic_groups, lda, n=5):
+    best_group = topic_groups[0]
+    for group in topic_groups:
+        if group[1] > best_group[1]:
+            best_group = group
 
-    topic_id = bestGroup[0]
-    prob = bestGroup[1]
+    topic_id = best_group[0]
+    prob = best_group[1]
 
     words = []
     for word, weight in lda.show_topic(topic_id, n):

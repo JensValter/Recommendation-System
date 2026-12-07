@@ -34,7 +34,6 @@ if uploaded_file is not None:
             indices = getClusterIndices(kmeans, cluster)
             best = get_best_candidates(vec, X_tfidf, indices)
 
-
             texts = []
             for score, index in best:
                 texts.append(dataset["texts"][index])
@@ -42,10 +41,13 @@ if uploaded_file is not None:
             word_list = preprocess_for_gensim(texts)
             topics = extract_topics(word_list, dictionary, lda)
 
+            st.subheader("Recommended Documents")
             i = 1
             for doc_topics in topics:
                 words, prob = get_topic_words(doc_topics, lda)
-                print("Document", i, words)
+                score = best[i - 1][0]
+                with st.expander(f"Document #{i} {words} - Similarity: {score:.3f}"):
+                    st.write(texts[i - 1])
                 i += 1
 
 
