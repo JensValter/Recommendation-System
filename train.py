@@ -1,5 +1,5 @@
 from pathlib import Path
-from src.preprocessing import load_data, preprocess_for_sklearn, preprocess_for_gensim
+from src.preprocessing import load_wikipedia_data, preprocess_for_sklearn, preprocess_for_gensim
 from src.models import train_lda_model, train_kmeans_model
 import joblib
 
@@ -8,7 +8,7 @@ def main():
     models_dir.mkdir(exist_ok=True)
 
     print("1. Loading and preprocessing data...")
-    texts, targets, target_names = load_data()
+    texts, targets, target_names = load_wikipedia_data()
     X_tfidf, tfidf_vectorizer = preprocess_for_sklearn(texts)
     gensim_docs = preprocess_for_gensim(texts)
 
