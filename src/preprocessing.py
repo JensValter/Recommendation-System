@@ -28,7 +28,8 @@ def load_wikipedia_data():
     for shard in shards:
         data = load_dataset("wikimedia/wikipedia", data_files=shard, split="train", streaming=True)
         data = data.shuffle(seed=123, buffer_size=20000)
-        for article in islice(data, 4000):
+        articles = (article for article in data if len(article["text"].split()) > 400)
+        for article in islice(articles, 4000):
             texts.append(article["text"])
             titles.append(article["title"])
             urls.append(article["url"])
