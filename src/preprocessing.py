@@ -1,6 +1,8 @@
 import csv
 import re
+from itertools import islice
 
+from datasets import load_dataset
 import pandas as pd
 from sklearn.datasets import fetch_20newsgroups
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -8,9 +10,30 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from src.stopwords import ALL_STOP_WORDS
 from pypdf import PdfReader
 
-def load_data():
-    data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
-    return data.data, data.target, data.target_names
+def load_newsgroup_data():
+        data = fetch_20newsgroups(subset='all', remove=('headers', 'footers', 'quotes'))
+        return data.data, data.target, data.target_names
+
+def load_wikipedia_data():
+    shards = [
+        "20231101.en/train-00000-of-00041.parquet",
+        "20231101.en/train-00010-of-00041.parquet",
+        "20231101.en/train-00020-of-00041.parquet",
+        "20231101.en/train-00030-of-00041.parquet",
+        "20231101.en/train-00040-of-00041.parquet",
+    ]
+    texts = []
+    titles = []
+    urls = []
+    for shard in shards:
+        data = load_dataset("wikimedia/wikipedia", data_files=shard, split="train", streaming=True)
+        data = data.shuffle(seed=123, buffer_size=20000)
+        for article in islice(data, 4000):
+            texts.append(article["text"])
+            titles.append(article["title"])
+            urls.append(article["url"])
+
+    return texts, titles, urls
 
 def preprocess_for_gensim(texts):
     processed_docs = []
