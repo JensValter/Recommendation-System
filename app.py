@@ -66,8 +66,8 @@ if uploaded_file is not None:
                     with st.expander(f"{title} - Similarity: {score:.3f}"):
                         topic_words = ", ".join(words)
                         st.write(f"Topic words: {topic_words}")
-                        st.markdown(f"[Wikipedia Link]({url})")
-                        st.write(texts[i - 1][:1500])
+                        st.markdown(f"### [{title}]({url})")
+                        st.write(texts[i - 1][:1500] + "...")
                         st.markdown(f"[...]({url})")
                     i += 1
 
@@ -86,7 +86,7 @@ if uploaded_file is not None:
                     score = best[i - 1][0]
                     topic_words = ", ".join(words)
                     with st.expander(f"Document #{i} {topic_words} - Similarity: {score:.3f}"):
-                        st.write(texts[i - 1][:1500]+"...")
+                        st.text(texts[i - 1][:1500]+"...")
                     i += 1
 
 
