@@ -26,7 +26,7 @@ if uploaded_file is not None:
             processedText = process_txt(uploaded_file)
 
         if(processedText != ""):
-            vectorizer, kmeans, X_tfidf, lda, dictionary, dataset = get_models("models")
+            vectorizer, kmeans, X_tfidf, lda, dictionary, dataset = get_models("models/wiki")
 
             vec = vectorizer.transform([processedText])
             cluster = kmeans.predict(vec)[0]
@@ -35,8 +35,13 @@ if uploaded_file is not None:
             best = get_best_candidates(vec, X_tfidf, indices)
 
             texts = []
+            titles = []
+            urls = []
             for score, index in best:
                 texts.append(dataset["texts"][index])
+                titles.append(dataset["titles"][index])
+                urls.append(dataset["urls"][index])
+
 
             word_list = preprocess_for_gensim(texts)
             topics = extract_topics(word_list, dictionary, lda)
@@ -46,9 +51,17 @@ if uploaded_file is not None:
             for doc_topics in topics:
                 words, prob = get_topic_words(doc_topics, lda)
                 score = best[i - 1][0]
-                with st.expander(f"Document #{i} {words} - Similarity: {score:.3f}"):
-                    st.write(texts[i - 1])
-                i += 1
+                index = best[i - 1][1]
 
+                title = dataset["titles"][index]
+                url = dataset["urls"][index]
+
+                with st.expander(f"{title} - Similarity: {score:.3f}"):
+                    topic_words = ", ".join(words)
+                    st.write(f"Topic words: {topic_words}")
+                    st.markdown(f"[Wikipedia Link]({url})")
+                    st.write(texts[i - 1][:1500])
+                    st.markdown(f"[...]({url})")
+                i += 1
 
     uploadConfirmation.empty()

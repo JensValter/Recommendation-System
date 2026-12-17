@@ -21,11 +21,11 @@ def main(dataset_name: str):
     gensim_docs = preprocess_for_gensim(texts)
 
     print("2. Training the K-Means model...")
-    kmeans_model, eval_score = train_kmeans_model(X_tfidf, n_clusters=20)
+    kmeans_model, eval_score = train_kmeans_model(X_tfidf, n_clusters=100)
     print(f"   Silhouette score: {eval_score:.4f}")
 
     print("3. Training the LDA model...")
-    lda_model, dictionary, eval_score = train_lda_model(gensim_docs, num_topics=20, passes=5)
+    lda_model, dictionary, eval_score = train_lda_model(gensim_docs, num_topics=50, passes=5)
     print(f"   Coherence score (coherence value): {eval_score:.4f}")
 
     print(f"4. Saving models and data to {models_dir}...")
